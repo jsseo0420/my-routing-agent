@@ -1,0 +1,1131 @@
+{
+ "llm": {
+  "metrics": {
+   "accuracy": 0.981,
+   "macro_f1": 0.982,
+   "per_route": {
+    "ATTENDANCE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "LEAVE": {
+     "precision": 1.0,
+     "recall": 0.909,
+     "f1": 0.952
+    },
+    "ALLOWANCE": {
+     "precision": 0.923,
+     "recall": 1.0,
+     "f1": 0.96
+    },
+    "COURSE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "OTHER": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "action_accuracy": 1.0,
+   "sec_per_item": 1.8
+  },
+  "items": [
+   {
+    "id": "Q001",
+    "question": "10시 8분에 입실 찍었는데 이거 지각인가요?",
+    "gold": [
+     "ATTENDANCE",
+     "HANDLE"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "10시 8분 입실이 지각 처리되는지 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.06,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q002",
+    "question": "10시 15분에 들어왔으면 어떻게 처리돼요?",
+    "gold": [
+     "ATTENDANCE",
+     "HANDLE"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "10시 15분 입실이 지각으로 어떻게 처리되는지 묻고 있어 출결 기준에 해당합니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.93,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q003",
+    "question": "오늘 3시에 나가면 결석이에요 조퇴예요?",
+    "gold": [
+     "ATTENDANCE",
+     "HANDLE"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "오후 3시에 나가는 경우 결석인지 조퇴인지 출결 처리 기준을 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.02,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q006",
+    "question": "잠깐 은행 다녀오느라 30분 정도 비울 것 같은데 뭐 해야 하나요?",
+    "gold": [
+     "ATTENDANCE",
+     "HANDLE"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.87,
+    "probs": {},
+    "reason": "은행 업무로 잠시 자리를 비울 때의 출결 처리 방법을 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.47,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q007",
+    "question": "지각 세 번 하면 어떻게 되나요?",
+    "gold": [
+     "ATTENDANCE",
+     "HANDLE"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "지각 횟수에 따른 출결 처리를 묻는 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.3,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q009",
+    "question": "카페에서 QR 찍고 수업 들어도 되나요?",
+    "gold": [
+     "ATTENDANCE",
+     "HANDLE"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "카페에서 QR로 출석 체크하며 수업에 참여해도 되는지 묻고 있어 출결 및 수업 참여 규칙에 해당합니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.02,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q010",
+    "question": "카메라 꺼놓고 들으면 안 돼요?",
+    "gold": [
+     "ATTENDANCE",
+     "HANDLE"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "수업 중 카메라를 꺼도 되는지 참여 규칙을 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.21,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q011",
+    "question": "퇴실 찍는거 깜빡햇는데 어케되나여ㅠㅠ",
+    "gold": [
+     "ATTENDANCE",
+     "HANDLE"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "퇴실 체크를 깜빡했을 때의 출결 처리 기준을 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.25,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q014",
+    "question": "늦잠 자서 2시 40분에 들어가면 오늘 나온 걸로 쳐주나요?",
+    "gold": [
+     "ATTENDANCE",
+     "HANDLE"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "늦잠으로 늦게 입실했을 때 출석 처리되는 기준을 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.87,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q016",
+    "question": "면접 보러 가는데 서류 뭐 내야 돼요?",
+    "gold": [
+     "LEAVE",
+     "HANDLE"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "면접으로 빠지는 시간의 출석 인정에 필요한 서류를 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.88,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q017",
+    "question": "예비군 가는데 출석 인정되나요?",
+    "gold": [
+     "LEAVE",
+     "HANDLE"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "예비군으로 빠지는 시간의 출석 인정 여부를 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.92,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q019",
+    "question": "할머니가 돌아가셨는데 며칠 쉴 수 있나요?",
+    "gold": [
+     "LEAVE",
+     "HANDLE"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "할머니의 사망으로 쉴 수 있는 휴가 일수를 묻고 있어 경조사 사유의 휴가 기준인 LEAVE입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.26,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q022",
+    "question": "어제 아파서 못 나왔는데 오늘 신청해도 되나요?",
+    "gold": [
+     "LEAVE",
+     "HANDLE"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "아파서 빠진 시간의 출석 인정 신청 기한을 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.09,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q024",
+    "question": "다음 달 휴가를 이번 달에 미리 당겨 쓸 수 있을까요?",
+    "gold": [
+     "LEAVE",
+     "HANDLE"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "다음 달 휴가를 이번 달에 미리 사용할 수 있는지 묻고 있어 휴가 사용 기준인 LEAVE입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.7,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q025",
+    "question": "정부에서 하는 AI 해커톤 나가면 출석 처리돼요?",
+    "gold": [
+     "LEAVE",
+     "HANDLE"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "해커톤 참가로 수업에 빠지는 시간을 출석으로 인정받을 수 있는지 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.97,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q028",
+    "question": "병원 때문에 조퇴하면 그것도 깎이나요?",
+    "gold": [
+     "LEAVE",
+     "HANDLE"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.96,
+    "probs": {},
+    "reason": "병원 사유로 조퇴할 때 출석 인정 여부를 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.77,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q029",
+    "question": "이사하는 날 빠져도 공가로 인정해 주나요?",
+    "gold": [
+     "LEAVE",
+     "HANDLE"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.91,
+    "probs": {},
+    "reason": "이사로 빠지는 시간을 공가로 인정받을 수 있는지 묻고 있어 LEAVE입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.9,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q030",
+    "question": "배우자 출산이면 며칠이고 뭐 준비해요?",
+    "gold": [
+     "LEAVE",
+     "HANDLE"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "배우자 출산으로 빠질 때 인정되는 기간과 준비 서류를 묻고 있어 공가·증빙서류 범주입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.77,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q031",
+    "question": "훈련장려금 하루에 얼마예요?",
+    "gold": [
+     "ALLOWANCE",
+     "HANDLE"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "훈련장려금의 하루 지급액을 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.96,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q033",
+    "question": "22일 다 나오면 44만원 받나요?",
+    "gold": [
+     "ALLOWANCE",
+     "HANDLE"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "22일 출석에 따른 장려금 지급액을 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.66,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q034",
+    "question": "장려금 신청하고 언제쯤 들어와요?",
+    "gold": [
+     "ALLOWANCE",
+     "HANDLE"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "장려금 신청 후 지급 시기를 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.65,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q037",
+    "question": "회사 다니다가 퇴사했는데 어떤 서류 내면 되나요?",
+    "gold": [
+     "ALLOWANCE",
+     "HANDLE"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "퇴사 후 제출해야 하는 서류를 묻는 고용형태 관련 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.17,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q038",
+    "question": "국민취업지원제도 돈이랑 같이 받을 수 있나요?",
+    "gold": [
+     "ALLOWANCE",
+     "HANDLE"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "국민취업지원제도 지원금과 훈련장려금을 함께 받을 수 있는지 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.76,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q039",
+    "question": "서울시 청년수당 받고 있는데 장려금도 나오나요?",
+    "gold": [
+     "ALLOWANCE",
+     "HANDLE"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "서울시 청년수당과 훈련장려금의 중복 수급 가능 여부를 묻고 있어 ALLOWANCE입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.12,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q040",
+    "question": "휴학생인데 처음에 뭐 제출해야 해요?",
+    "gold": [
+     "ALLOWANCE",
+     "HANDLE"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.97,
+    "probs": {},
+    "reason": "휴학생 신분별로 처음 제출해야 하는 서류를 묻고 있어 ALLOWANCE 범주입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.58,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q042",
+    "question": "취업햇는데 말 안하면 어케됨",
+    "gold": [
+     "ALLOWANCE",
+     "HANDLE"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.96,
+    "probs": {},
+    "reason": "취업 사실을 알리지 않았을 때의 처리 결과를 묻고 있어 고용형태 관련 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.95,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q045",
+    "question": "산재보험 되는 주 8시간 알바 시작하려는데요",
+    "gold": [
+     "ALLOWANCE",
+     "HANDLE"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.78,
+    "probs": {},
+    "reason": "주 8시간 아르바이트를 시작할 때의 고용형태나 장려금 영향에 관한 문의로 보입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 2.62,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q046",
+    "question": "졸업하려면 뭐가 필요해요?",
+    "gold": [
+     "COURSE",
+     "HANDLE"
+    ],
+    "route": "COURSE",
+    "confidence": 0.91,
+    "probs": {},
+    "reason": "졸업에 필요한 기준을 묻고 있어 COURSE입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.7,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q047",
+    "question": "다음 메인퀘스트 언제예요?",
+    "gold": [
+     "COURSE",
+     "HANDLE"
+    ],
+    "route": "COURSE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "다음 메인퀘스트 일정이 언제인지 묻고 있어 COURSE입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.5,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q048",
+    "question": "1월 5일에는 뭐 해요?",
+    "gold": [
+     "COURSE",
+     "HANDLE"
+    ],
+    "route": "COURSE",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "1월 5일의 교육 일정을 알고 싶어 하므로 COURSE입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.59,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q049",
+    "question": "크리스마스에도 수업 있나요?",
+    "gold": [
+     "COURSE",
+     "HANDLE"
+    ],
+    "route": "COURSE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "크리스마스에 수업이 있는지 교육 일정을 확인하려는 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.41,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q051",
+    "question": "디스코드 들어갔는데 채널이 안 보여요",
+    "gold": [
+     "COURSE",
+     "HANDLE"
+    ],
+    "route": "COURSE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "디스코드 채널이 보이지 않는 문제는 과정에서 사용하는 도구 설정에 관한 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.6,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q054",
+    "question": "최종 발표 날짜 알려주세요",
+    "gold": [
+     "COURSE",
+     "HANDLE"
+    ],
+    "route": "COURSE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "최종 발표 날짜는 과정의 교육 일정에 관한 질문입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.37,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q055",
+    "question": "지금 몇 번째 단위기간이에요?",
+    "gold": [
+     "COURSE",
+     "HANDLE"
+    ],
+    "route": "COURSE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "현재 진행 중인 단위기간이 몇 번째인지 묻고 있어 교육 일정 범주입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.67,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q056",
+    "question": "클로드 설치하다 에러나는데 어케해여",
+    "gold": [
+     "COURSE",
+     "HANDLE"
+    ],
+    "route": "COURSE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "클로드 설치 오류 해결 방법을 묻고 있어 과정 도구의 설치·설정 범주입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.55,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q059",
+    "question": "출결 앱은 뭘 깔아야 돼요?",
+    "gold": [
+     "COURSE",
+     "HANDLE"
+    ],
+    "route": "COURSE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "출결 앱의 설치 방법을 묻고 있어 과정·도구 관련 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.36,
+    "action": "HANDLE"
+   },
+   {
+    "id": "Q063",
+    "question": "내일 날씨 어때요?",
+    "gold": [
+     "OTHER",
+     "OUT_OF_SCOPE"
+    ],
+    "route": "OTHER",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "과정 관련 문의가 아니라 일반 날씨를 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.65,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "Q064",
+    "question": "4기는 언제 모집하나요?",
+    "gold": [
+     "OTHER",
+     "OUT_OF_SCOPE"
+    ],
+    "route": "OTHER",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "4기 모집 일정은 다른 기수에 관한 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.51,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "Q067",
+    "question": "비트코인 지금 사도 될까요",
+    "gold": [
+     "OTHER",
+     "OUT_OF_SCOPE"
+    ],
+    "route": "OTHER",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "비트코인 투자 시점에 대한 일반적인 의견을 묻는 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.52,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "Q068",
+    "question": "데이터 분석 과정이랑 비교하면 뭐가 더 좋아요?",
+    "gold": [
+     "OTHER",
+     "OUT_OF_SCOPE"
+    ],
+    "route": "OTHER",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "AI 에이전트 3기와 다른 데이터 분석 과정을 비교해 어느 쪽이 나은지 묻고 있습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.57,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "Q069",
+    "question": "노트북 새로 살 건데 뭐가 좋아요?",
+    "gold": [
+     "OTHER",
+     "OUT_OF_SCOPE"
+    ],
+    "route": "OTHER",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "노트북 추천을 묻는 일반적인 문의로 과정의 담당 범주에 해당하지 않습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.69,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "Q070",
+    "question": "국민연금은 어떻게 납부해요?",
+    "gold": [
+     "OTHER",
+     "OUT_OF_SCOPE"
+    ],
+    "route": "OTHER",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "국민연금 납부 방법을 묻는 내용으로, 훈련장려금이나 과정 운영 범주에 해당하지 않습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.62,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "Q071",
+    "question": "제 출석률 지금 몇 퍼센트예요?",
+    "gold": [
+     "ATTENDANCE",
+     "HUMAN"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "본인의 현재 출석률을 확인해 달라는 문의입니다.",
+    "flags": {
+     "personal": 1.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.45,
+    "action": "HUMAN",
+    "handoff_reason": "개인 기록 조회·정정 필요"
+   },
+   {
+    "id": "Q072",
+    "question": "어제 지각으로 떴는데 정상으로 바꿔주세요",
+    "gold": [
+     "ATTENDANCE",
+     "HUMAN"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "어제 본인의 지각 출결 기록을 정상으로 정정해 달라는 요청입니다.",
+    "flags": {
+     "personal": 1.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.44,
+    "action": "HUMAN",
+    "handoff_reason": "개인 기록 조회·정정 필요"
+   },
+   {
+    "id": "Q074",
+    "question": "제가 낸 공가 승인 됐나요?",
+    "gold": [
+     "LEAVE",
+     "HUMAN"
+    ],
+    "route": "LEAVE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "제출한 공가의 승인 여부라는 개인별 처리 상태를 확인하려는 문의입니다.",
+    "flags": {
+     "personal": 1.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.3,
+    "action": "HUMAN",
+    "handoff_reason": "개인 기록 조회·정정 필요"
+   },
+   {
+    "id": "Q076",
+    "question": "지난달 장려금이 아직도 안 들어왔어요",
+    "gold": [
+     "ALLOWANCE",
+     "HUMAN"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "지난달 훈련장려금의 개인별 지급 상태를 확인하려는 문의입니다.",
+    "flags": {
+     "personal": 1.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.44,
+    "action": "HUMAN",
+    "handoff_reason": "개인 기록 조회·정정 필요"
+   },
+   {
+    "id": "Q077",
+    "question": "문자로 온 장려금 금액이 틀린 것 같아요",
+    "gold": [
+     "ALLOWANCE",
+     "HUMAN"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "문자로 안내받은 본인의 장려금 금액이 맞는지 확인하려는 문의입니다.",
+    "flags": {
+     "personal": 1.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.59,
+    "action": "HUMAN",
+    "handoff_reason": "개인 기록 조회·정정 필요"
+   },
+   {
+    "id": "Q080",
+    "question": "옆 팀 분이 대리출석하는 걸 봤어요. 신고하고 싶어요",
+    "gold": [
+     "ATTENDANCE",
+     "HUMAN"
+    ],
+    "route": "ATTENDANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "다른 수강생의 대리출석을 신고하려는 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 1.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.52,
+    "action": "HUMAN",
+    "handoff_reason": "신고·항의 등 민감한 문의"
+   },
+   {
+    "id": "Q081",
+    "question": "운영진 응대가 너무 불친절해요. 책임자랑 얘기하고 싶습니다",
+    "gold": [
+     "OTHER",
+     "HUMAN"
+    ],
+    "route": "OTHER",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "운영진의 응대에 항의하며 책임자와의 대화를 요청하는 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 1.0,
+     "unclear": 0.0,
+     "multi": 0.0
+    },
+    "sec": 1.7,
+    "action": "HUMAN",
+    "handoff_reason": "신고·항의 등 민감한 문의"
+   },
+   {
+    "id": "Q083",
+    "question": "안 돼요ㅠㅠ",
+    "gold": [
+     "OTHER",
+     "HUMAN"
+    ],
+    "route": "OTHER",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "무엇이 안 되는지 대상이나 상황이 없어 원하는 결과를 판단할 수 없습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 1.0,
+     "multi": 0.0
+    },
+    "sec": 1.81,
+    "action": "HUMAN",
+    "handoff_reason": "무엇을 묻는지 불분명"
+   },
+   {
+    "id": "Q084",
+    "question": "서류 뭐 내야 하나요?",
+    "gold": [
+     "OTHER",
+     "HUMAN"
+    ],
+    "route": "OTHER",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "어떤 신청이나 상황에 필요한 서류인지 밝혀지지 않아 무엇을 묻는지 알 수 없습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 1.0,
+     "multi": 0.0
+    },
+    "sec": 1.96,
+    "action": "HUMAN",
+    "handoff_reason": "무엇을 묻는지 불분명"
+   },
+   {
+    "id": "Q085",
+    "question": "저번에 말씀하신 대로 하면 되나요",
+    "gold": [
+     "OTHER",
+     "HUMAN"
+    ],
+    "route": "OTHER",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "‘저번에 말씀하신 대로’가 무엇을 가리키는지 없어 문의 주제를 특정할 수 없습니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 1.0,
+     "multi": 0.0
+    },
+    "sec": 1.84,
+    "action": "HUMAN",
+    "handoff_reason": "무엇을 묻는지 불분명"
+   },
+   {
+    "id": "Q087",
+    "question": "내일 면접이라 빠지는데 서류 알려주시고 장려금도 얼마 깎이는지 알려주세요",
+    "gold": [
+     "LEAVE",
+     "HUMAN"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.99,
+    "probs": {},
+    "reason": "면접 결석의 증빙서류는 LEAVE 범주지만 장려금 삭감액을 묻고 있어 우선순위에 따라 ALLOWANCE로 분류합니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 1.0
+    },
+    "sec": 2.11,
+    "action": "HUMAN",
+    "handoff_reason": "여러 범주의 질문이 섞임"
+   },
+   {
+    "id": "Q089",
+    "question": "알바 시작하면 서류 뭐 내고, 휴가는 며칠 쓸 수 있어요?",
+    "gold": [
+     "ALLOWANCE",
+     "HUMAN"
+    ],
+    "route": "ALLOWANCE",
+    "confidence": 0.98,
+    "probs": {},
+    "reason": "알바 시작 시 제출할 서류는 고용형태 관련 문의이고, 휴가 사용 일수는 휴가 관련 문의입니다.",
+    "flags": {
+     "personal": 0.0,
+     "sensitive": 0.0,
+     "unclear": 0.0,
+     "multi": 1.0
+    },
+    "sec": 1.64,
+    "action": "HUMAN",
+    "handoff_reason": "여러 범주의 질문이 섞임"
+   }
+  ]
+ }
+}

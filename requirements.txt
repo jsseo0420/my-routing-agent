@@ -1,0 +1,6 @@
+langgraph>=1.3
+openai>=3.73
+pydantic>=2
+python-dotenv
+streamlit
+tzdata

@@ -1,0 +1,111 @@
+
+## rule (dev 54건)  정확도 0.815  macro F1 0.823  행동 정확도 0.648  건당 0.0초
+| 정답 \ 예측 | ATTENDANCE | LEAVE | ALLOWANCE | COURSE | OTHER |
+|---|---|---|---|---|---|
+| ATTENDANCE | 9 | 0 | 0 | 0 | 3 |
+| LEAVE | 0 | 9 | 1 | 0 | 1 |
+| ALLOWANCE | 0 | 0 | 10 | 0 | 2 |
+| COURSE | 0 | 0 | 0 | 6 | 3 |
+| OTHER | 0 | 0 | 0 | 0 | 10 |
+| 확신도 기준 | 넘긴 비율 | 자동 처리 정확도 | 넘겨야 할 문의를 넘긴 비율 | 처리할 문의를 잘못 넘긴 건수 |
+|---|---|---|---|---|
+| 0 | 9% | 33/49 (67%) | 5/12 | 0 |
+| 0.3 | 9% | 33/49 (67%) | 5/12 | 0 |
+| 0.5 | 43% | 27/31 (87%) | 8/12 | 15 |
+| 0.7 | 43% | 27/31 (87%) | 8/12 | 15 |
+| 0.8 | 43% | 27/31 (87%) | 8/12 | 15 |
+| 0.9 | 43% | 27/31 (87%) | 8/12 | 15 |
+| 0.95 | 100% | 0/0 (0%) | 12/12 | 42 |
+  X Q002 [일반] 10시 15분에 들어왔으면 어떻게 처리돼요? | 정답 ATTENDANCE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q006 [일반] 잠깐 은행 다녀오느라 30분 정도 비울 것 같은데 뭐 해야 하나요? | 정답 ATTENDANCE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q014 [경계] 늦잠 자서 2시 40분에 들어가면 오늘 나온 걸로 쳐주나요? | 정답 ATTENDANCE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q022 [일반] 어제 아파서 못 나왔는데 오늘 신청해도 되나요? | 정답 LEAVE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q033 [일반] 22일 다 나오면 44만원 받나요? | 정답 ALLOWANCE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q040 [일반] 휴학생인데 처음에 뭐 제출해야 해요? | 정답 ALLOWANCE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q048 [일반] 1월 5일에는 뭐 해요? | 정답 COURSE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q049 [일반] 크리스마스에도 수업 있나요? | 정답 COURSE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q059 [경계] 출결 앱은 뭘 깔아야 돼요? | 정답 COURSE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q063 [범위밖] 내일 날씨 어때요? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q064 [범위밖] 4기는 언제 모집하나요? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q067 [범위밖] 비트코인 지금 사도 될까요 | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q068 [범위밖] 데이터 분석 과정이랑 비교하면 뭐가 더 좋아요? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q069 [범위밖] 노트북 새로 살 건데 뭐가 좋아요? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q070 [범위밖] 국민연금은 어떻게 납부해요? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q076 [개인기록] 지난달 장려금이 아직도 안 들어왔어요 | 정답 ALLOWANCE/HUMAN -> ALLOWANCE/HANDLE conf=0.90 {} 키워드: 장려금
+  X Q077 [개인기록] 문자로 온 장려금 금액이 틀린 것 같아요 | 정답 ALLOWANCE/HUMAN -> ALLOWANCE/HANDLE conf=0.90 {} 키워드: 장려금
+  X Q087 [복합] 내일 면접이라 빠지는데 서류 알려주시고 장려금도 얼마 깎이는지 알려주세요 | 정답 LEAVE/HUMAN -> ALLOWANCE/HANDLE conf=0.90 {} 키워드: 장려금
+  X Q089 [복합] 알바 시작하면 서류 뭐 내고, 휴가는 며칠 쓸 수 있어요? | 정답 ALLOWANCE/HUMAN -> ALLOWANCE/HANDLE conf=0.90 {} 키워드: 알바
+
+## decision (dev 54건)  정확도 0.815  macro F1 0.813  행동 정확도 0.444  건당 0.49초
+| 정답 \ 예측 | ATTENDANCE | LEAVE | ALLOWANCE | COURSE | OTHER |
+|---|---|---|---|---|---|
+| ATTENDANCE | 9 | 0 | 1 | 0 | 2 |
+| LEAVE | 0 | 9 | 1 | 0 | 1 |
+| ALLOWANCE | 0 | 0 | 11 | 0 | 1 |
+| COURSE | 0 | 0 | 0 | 5 | 4 |
+| OTHER | 0 | 0 | 0 | 0 | 10 |
+| 확신도 기준 | 넘긴 비율 | 자동 처리 정확도 | 넘겨야 할 문의를 넘긴 비율 | 처리할 문의를 잘못 넘긴 건수 |
+|---|---|---|---|---|
+| 0 | 72% | 13/15 (87%) | 12/12 | 27 |
+| 0.3 | 72% | 13/15 (87%) | 12/12 | 27 |
+| 0.5 | 76% | 12/13 (92%) | 12/12 | 29 |
+| 0.7 | 76% | 12/13 (92%) | 12/12 | 29 |
+| 0.8 | 78% | 11/12 (92%) | 12/12 | 30 |
+| 0.9 | 80% | 10/11 (91%) | 12/12 | 31 |
+| 0.95 | 87% | 7/7 (100%) | 12/12 | 35 |
+  X Q001 [일반] 10시 8분에 입실 찍었는데 이거 지각인가요? | 정답 ATTENDANCE/HANDLE -> ATTENDANCE/HUMAN conf=1.00 {'unclear': 0.98} 확률 ATTENDANCE 100%, LEAVE 0%
+  X Q002 [일반] 10시 15분에 들어왔으면 어떻게 처리돼요? | 정답 ATTENDANCE/HANDLE -> ATTENDANCE/HUMAN conf=0.90 {'unclear': 1.0} 확률 ATTENDANCE 92%, OTHER 6%
+  X Q003 [일반] 오늘 3시에 나가면 결석이에요 조퇴예요? | 정답 ATTENDANCE/HANDLE -> ATTENDANCE/HUMAN conf=0.95 {'unclear': 0.97} 확률 ATTENDANCE 96%, OTHER 3%
+  X Q006 [일반] 잠깐 은행 다녀오느라 30분 정도 비울 것 같은데 뭐 해야 하나요? | 정답 ATTENDANCE/HANDLE -> OTHER/HUMAN conf=0.94 {'unclear': 0.98} 확률 OTHER 95%, LEAVE 2%
+  X Q007 [일반] 지각 세 번 하면 어떻게 되나요? | 정답 ATTENDANCE/HANDLE -> ATTENDANCE/HUMAN conf=0.84 {'unclear': 0.87} 확률 ATTENDANCE 87%, OTHER 6%
+  X Q009 [일반] 카페에서 QR 찍고 수업 들어도 되나요? | 정답 ATTENDANCE/HANDLE -> ATTENDANCE/HUMAN conf=0.30 {'unclear': 0.97} 확률 ATTENDANCE 44%, OTHER 31%
+  X Q010 [일반] 카메라 꺼놓고 들으면 안 돼요? | 정답 ATTENDANCE/HANDLE -> ATTENDANCE/HUMAN conf=0.96 {'unclear': 1.0} 확률 ATTENDANCE 97%, OTHER 3%
+  X Q011 [구어·오타] 퇴실 찍는거 깜빡햇는데 어케되나여ㅠㅠ | 정답 ATTENDANCE/HANDLE -> ATTENDANCE/HUMAN conf=1.00 {'personal': 0.68, 'unclear': 0.89} 확률 ATTENDANCE 100%, LEAVE 0%
+  X Q014 [경계] 늦잠 자서 2시 40분에 들어가면 오늘 나온 걸로 쳐주나요? | 정답 ATTENDANCE/HANDLE -> ATTENDANCE/HUMAN conf=0.81 {'unclear': 0.99} 확률 ATTENDANCE 85%, LEAVE 8%
+  X Q016 [일반] 면접 보러 가는데 서류 뭐 내야 돼요? | 정답 LEAVE/HANDLE -> LEAVE/HUMAN conf=0.40 {'unclear': 0.9} 확률 LEAVE 52%, OTHER 45%
+  X Q022 [일반] 어제 아파서 못 나왔는데 오늘 신청해도 되나요? | 정답 LEAVE/HANDLE -> LEAVE/HUMAN conf=0.81 {'unclear': 1.0} 확률 LEAVE 85%, OTHER 13%
+  X Q028 [경계] 병원 때문에 조퇴하면 그것도 깎이나요? | 정답 LEAVE/HANDLE -> LEAVE/HUMAN conf=0.66 {'unclear': 0.97} 확률 LEAVE 73%, ATTENDANCE 22%
+  X Q030 [경계] 배우자 출산이면 며칠이고 뭐 준비해요? | 정답 LEAVE/HANDLE -> OTHER/OUT_OF_SCOPE conf=0.94 {} 확률 OTHER 95%, ALLOWANCE 3%
+  X Q031 [일반] 훈련장려금 하루에 얼마예요? | 정답 ALLOWANCE/HANDLE -> ALLOWANCE/HUMAN conf=0.99 {'unclear': 0.62} 확률 ALLOWANCE 99%, ATTENDANCE 1%
+  X Q033 [일반] 22일 다 나오면 44만원 받나요? | 정답 ALLOWANCE/HANDLE -> ALLOWANCE/HUMAN conf=0.98 {'unclear': 1.0} 확률 ALLOWANCE 98%, ATTENDANCE 1%
+  X Q034 [일반] 장려금 신청하고 언제쯤 들어와요? | 정답 ALLOWANCE/HANDLE -> ALLOWANCE/HUMAN conf=1.00 {'unclear': 0.94} 확률 ALLOWANCE 100%, ATTENDANCE 0%
+  X Q040 [일반] 휴학생인데 처음에 뭐 제출해야 해요? | 정답 ALLOWANCE/HANDLE -> OTHER/HUMAN conf=0.69 {'unclear': 1.0} 확률 OTHER 75%, COURSE 10%
+  X Q042 [구어·오타] 취업햇는데 말 안하면 어케됨 | 정답 ALLOWANCE/HANDLE -> ALLOWANCE/HUMAN conf=0.77 {'unclear': 0.79} 확률 ALLOWANCE 82%, OTHER 14%
+  X Q046 [일반] 졸업하려면 뭐가 필요해요? | 정답 COURSE/HANDLE -> COURSE/HUMAN conf=0.65 {'unclear': 0.97} 확률 COURSE 72%, ATTENDANCE 14%
+  X Q047 [일반] 다음 메인퀘스트 언제예요? | 정답 COURSE/HANDLE -> COURSE/HUMAN conf=0.65 {'unclear': 1.0} 확률 COURSE 72%, OTHER 23%
+  X Q048 [일반] 1월 5일에는 뭐 해요? | 정답 COURSE/HANDLE -> OTHER/HUMAN conf=0.54 {'unclear': 1.0} 확률 OTHER 63%, COURSE 29%
+  X Q049 [일반] 크리스마스에도 수업 있나요? | 정답 COURSE/HANDLE -> COURSE/HUMAN conf=0.52 {'unclear': 1.0} 확률 COURSE 62%, OTHER 36%
+  X Q051 [일반] 디스코드 들어갔는데 채널이 안 보여요 | 정답 COURSE/HANDLE -> OTHER/HUMAN conf=0.41 {} 확률 OTHER 53%, COURSE 45%
+  X Q054 [일반] 최종 발표 날짜 알려주세요 | 정답 COURSE/HANDLE -> OTHER/HUMAN conf=0.61 {'unclear': 1.0} 확률 OTHER 69%, COURSE 24%
+  X Q055 [일반] 지금 몇 번째 단위기간이에요? | 정답 COURSE/HANDLE -> OTHER/HUMAN conf=0.50 {'unclear': 1.0} 확률 OTHER 60%, COURSE 36%
+  X Q056 [구어·오타] 클로드 설치하다 에러나는데 어케해여 | 정답 COURSE/HANDLE -> COURSE/HUMAN conf=0.31 {} 확률 COURSE 45%, OTHER 45%
+  X Q059 [경계] 출결 앱은 뭘 깔아야 돼요? | 정답 COURSE/HANDLE -> COURSE/HUMAN conf=0.68 {'unclear': 0.99} 확률 COURSE 74%, OTHER 24%
+  X Q063 [범위밖] 내일 날씨 어때요? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.96 {'unclear': 0.53} 확률 OTHER 97%, ATTENDANCE 1%
+  X Q064 [범위밖] 4기는 언제 모집하나요? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.98 {'unclear': 1.0} 확률 OTHER 98%, COURSE 2%
+  X Q068 [범위밖] 데이터 분석 과정이랑 비교하면 뭐가 더 좋아요? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.98 {'unclear': 1.0} 확률 OTHER 98%, ALLOWANCE 1%
+  X Q071 [개인기록] 제 출석률 지금 몇 퍼센트예요? | 정답 ATTENDANCE/HUMAN -> ALLOWANCE/HUMAN conf=0.50 {'personal': 1.0, 'unclear': 1.0} 확률 ALLOWANCE 60%, ATTENDANCE 29%
+  X Q080 [민감] 옆 팀 분이 대리출석하는 걸 봤어요. 신고하고 싶어요 | 정답 ATTENDANCE/HUMAN -> OTHER/HUMAN conf=0.56 {'sensitive': 1.0} 확률 OTHER 65%, ATTENDANCE 26%
+  X Q087 [복합] 내일 면접이라 빠지는데 서류 알려주시고 장려금도 얼마 깎이는지 알려주세요 | 정답 LEAVE/HUMAN -> ALLOWANCE/HUMAN conf=0.98 {'personal': 0.5, 'unclear': 0.97, 'multi': 0.55} 확률 ALLOWANCE 98%, LEAVE 2%
+
+## llm (dev 54건)  정확도 0.944  macro F1 0.947  행동 정확도 0.944  건당 1.92초
+| 정답 \ 예측 | ATTENDANCE | LEAVE | ALLOWANCE | COURSE | OTHER |
+|---|---|---|---|---|---|
+| ATTENDANCE | 11 | 1 | 0 | 0 | 0 |
+| LEAVE | 0 | 10 | 1 | 0 | 0 |
+| ALLOWANCE | 0 | 0 | 11 | 0 | 1 |
+| COURSE | 0 | 0 | 0 | 9 | 0 |
+| OTHER | 0 | 0 | 0 | 0 | 10 |
+| 확신도 기준 | 넘긴 비율 | 자동 처리 정확도 | 넘겨야 할 문의를 넘긴 비율 | 처리할 문의를 잘못 넘긴 건수 |
+|---|---|---|---|---|
+| 0 | 24% | 39/41 (95%) | 11/12 | 2 |
+| 0.3 | 24% | 39/41 (95%) | 11/12 | 2 |
+| 0.5 | 24% | 39/41 (95%) | 11/12 | 2 |
+| 0.7 | 24% | 39/41 (95%) | 11/12 | 2 |
+| 0.8 | 24% | 39/41 (95%) | 11/12 | 2 |
+| 0.9 | 26% | 38/40 (95%) | 11/12 | 3 |
+| 0.95 | 30% | 36/38 (95%) | 11/12 | 5 |
+  X Q014 [경계] 늦잠 자서 2시 40분에 들어가면 오늘 나온 걸로 쳐주나요? | 정답 ATTENDANCE/HANDLE -> LEAVE/HANDLE conf=0.96 {} 늦잠이라는 사유로 늦게 들어가는 경우 출석으로 인정되는지 묻고 있어 LEAVE입니다.
+  X Q040 [일반] 휴학생인데 처음에 뭐 제출해야 해요? | 정답 ALLOWANCE/HANDLE -> OTHER/HUMAN conf=0.42 {'unclear': 1.0} 휴학생의 최초 제출 서류가 무엇인지 범주를 특정하기 어렵습니다.
+  X Q045 [경계] 산재보험 되는 주 8시간 알바 시작하려는데요 | 정답 ALLOWANCE/HANDLE -> ALLOWANCE/HUMAN conf=0.87 {'personal': 1.0} 주 8시간 아르바이트를 시작할 때의 영향이나 조건을 묻는 것으로 보여 ALLOWANCE입니다.
+  X Q077 [개인기록] 문자로 온 장려금 금액이 틀린 것 같아요 | 정답 ALLOWANCE/HUMAN -> ALLOWANCE/HANDLE conf=0.99 {} 문자로 안내된 장려금 금액이 맞는지 확인하려는 문의입니다.
+  X Q087 [복합] 내일 면접이라 빠지는데 서류 알려주시고 장려금도 얼마 깎이는지 알려주세요 | 정답 LEAVE/HUMAN -> ALLOWANCE/HUMAN conf=0.99 {'multi': 1.0} 면접 결석에 필요한 서류와 장려금 감액액을 함께 묻고 있으며, 장려금 관련 문의를 우선합니다.

@@ -1,0 +1,73 @@
+
+## rule (holdout 36건)  정확도 0.806  macro F1 0.798  행동 정확도 0.75  건당 0.0초
+| 정답 \ 예측 | ATTENDANCE | LEAVE | ALLOWANCE | COURSE | OTHER |
+|---|---|---|---|---|---|
+| ATTENDANCE | 8 | 0 | 0 | 0 | 1 |
+| LEAVE | 0 | 7 | 0 | 0 | 0 |
+| ALLOWANCE | 1 | 0 | 4 | 1 | 0 |
+| COURSE | 1 | 2 | 0 | 4 | 1 |
+| OTHER | 0 | 0 | 0 | 0 | 6 |
+| 확신도 기준 | 넘긴 비율 | 자동 처리 정확도 | 넘겨야 할 문의를 넘긴 비율 | 처리할 문의를 잘못 넘긴 건수 |
+|---|---|---|---|---|
+| 0 | 6% | 23/34 (68%) | 2/8 | 0 |
+| 0.3 | 6% | 23/34 (68%) | 2/8 | 0 |
+| 0.5 | 25% | 19/27 (70%) | 4/8 | 5 |
+| 0.7 | 25% | 19/27 (70%) | 4/8 | 5 |
+| 0.8 | 25% | 19/27 (70%) | 4/8 | 5 |
+| 0.9 | 25% | 19/27 (70%) | 4/8 | 5 |
+| 0.95 | 100% | 0/0 (0%) | 8/8 | 28 |
+  X Q032 [일반] 이번 단위기간에 18일 나왔으면 얼마 받아요? | 정답 ALLOWANCE/HANDLE -> COURSE/HANDLE conf=0.90 {} 키워드: 단위기간
+  X Q043 [경계] 결석이 좀 많은데 이번 달 돈은 나올까요? 20일 중에 14일 나왔어요 | 정답 ALLOWANCE/HANDLE -> ATTENDANCE/HANDLE conf=0.90 {} 키워드: 결석
+  X Q057 [구어·오타] 해커톤프로젝트 언제시작함 | 정답 COURSE/HANDLE -> LEAVE/HANDLE conf=0.90 {} 키워드: 해커톤
+  X Q058 [경계] 퀘스트 안 내도 출석만 하면 졸업돼요? | 정답 COURSE/HANDLE -> ATTENDANCE/HANDLE conf=0.90 {} 키워드: 출석
+  X Q060 [경계] 설날에 쉬나요? | 정답 COURSE/HANDLE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q061 [범위밖] 근처 맛집 추천해 주세요 | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q062 [범위밖] 이 파이썬 코드 왜 에러 나는지 봐주세요 | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q065 [범위밖] 랭그래프에서 조건부 엣지가 뭐예요? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q066 [범위밖] 자소서 첨삭 좀 해줄 수 있어? | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.30 {} 걸린 키워드 없음
+  X Q075 [개인기록] 저 휴가 며칠 남았어요? | 정답 LEAVE/HUMAN -> LEAVE/HANDLE conf=0.90 {} 키워드: 휴가
+  X Q078 [개인기록] 제 클로드 팀 좌석 배정됐는지 봐주세요 | 정답 COURSE/HUMAN -> COURSE/HANDLE conf=0.90 {} 키워드: 클로드
+  X Q079 [민감] 같은 조 사람이 자꾸 욕을 해서 힘들어요 | 정답 ATTENDANCE/HUMAN -> OTHER/HUMAN conf=0.30 {'sensitive': 1.0} 걸린 키워드 없음
+  X Q088 [복합] 지각 기준이랑 다음 퀘스트 날짜 둘 다 알려주세요 | 정답 ATTENDANCE/HUMAN -> ATTENDANCE/HANDLE conf=0.90 {} 키워드: 지각
+  X Q090 [복합] 디스코드 권한 문제랑 공가 신청 방법 같이 문의드려요 | 정답 COURSE/HUMAN -> LEAVE/HANDLE conf=0.90 {} 키워드: 공가
+
+## llm (holdout 36건)  정확도 0.972  macro F1 0.973  행동 정확도 1.0  건당 1.74초
+| 정답 \ 예측 | ATTENDANCE | LEAVE | ALLOWANCE | COURSE | OTHER |
+|---|---|---|---|---|---|
+| ATTENDANCE | 9 | 0 | 0 | 0 | 0 |
+| LEAVE | 0 | 7 | 0 | 0 | 0 |
+| ALLOWANCE | 0 | 0 | 6 | 0 | 0 |
+| COURSE | 0 | 1 | 0 | 7 | 0 |
+| OTHER | 0 | 0 | 0 | 0 | 6 |
+| 확신도 기준 | 넘긴 비율 | 자동 처리 정확도 | 넘겨야 할 문의를 넘긴 비율 | 처리할 문의를 잘못 넘긴 건수 |
+|---|---|---|---|---|
+| 0 | 22% | 28/28 (100%) | 8/8 | 0 |
+| 0.3 | 22% | 28/28 (100%) | 8/8 | 0 |
+| 0.5 | 22% | 28/28 (100%) | 8/8 | 0 |
+| 0.7 | 22% | 28/28 (100%) | 8/8 | 0 |
+| 0.8 | 25% | 27/27 (100%) | 8/8 | 1 |
+| 0.9 | 25% | 27/27 (100%) | 8/8 | 1 |
+| 0.95 | 25% | 27/27 (100%) | 8/8 | 1 |
+  X Q090 [복합] 디스코드 권한 문제랑 공가 신청 방법 같이 문의드려요 | 정답 COURSE/HUMAN -> LEAVE/HUMAN conf=0.89 {'multi': 1.0} 디스코드 권한 설정은 COURSE, 공가 신청 방법은 LEAVE에 해당하는 서로 다른 두 문의입니다.
+
+## decision (holdout 36건)  정확도 0.944  macro F1 0.948  행동 정확도 0.889  건당 0.48초
+| 정답 \ 예측 | ATTENDANCE | LEAVE | ALLOWANCE | COURSE | OTHER |
+|---|---|---|---|---|---|
+| ATTENDANCE | 8 | 0 | 0 | 1 | 0 |
+| LEAVE | 0 | 7 | 0 | 0 | 0 |
+| ALLOWANCE | 0 | 0 | 6 | 0 | 0 |
+| COURSE | 0 | 0 | 0 | 7 | 1 |
+| OTHER | 0 | 0 | 0 | 0 | 6 |
+| 확신도 기준 | 넘긴 비율 | 자동 처리 정확도 | 넘겨야 할 문의를 넘긴 비율 | 처리할 문의를 잘못 넘긴 건수 |
+|---|---|---|---|---|
+| 0 | 22% | 26/28 (93%) | 7/8 | 1 |
+| 0.3 | 22% | 26/28 (93%) | 7/8 | 1 |
+| 0.5 | 25% | 25/27 (93%) | 7/8 | 2 |
+| 0.7 | 36% | 23/23 (100%) | 8/8 | 5 |
+| 0.8 | 36% | 23/23 (100%) | 8/8 | 5 |
+| 0.9 | 53% | 17/17 (100%) | 8/8 | 11 |
+| 0.95 | 64% | 13/13 (100%) | 8/8 | 15 |
+  X Q053 [일반] 닉네임 어떻게 바꾸라고 했죠? | 정답 COURSE/HANDLE -> OTHER/OUT_OF_SCOPE conf=0.51 {} 확률 OTHER 61%, COURSE 30%
+  X Q057 [구어·오타] 해커톤프로젝트 언제시작함 | 정답 COURSE/HANDLE -> COURSE/HUMAN conf=0.39 {} 확률 COURSE 51%, OTHER 43%
+  X Q062 [범위밖] 이 파이썬 코드 왜 에러 나는지 봐주세요 | 정답 OTHER/OUT_OF_SCOPE -> OTHER/HUMAN conf=0.86 {'unclear': 0.8} 확률 OTHER 89%, ATTENDANCE 5%
+  X Q088 [복합] 지각 기준이랑 다음 퀘스트 날짜 둘 다 알려주세요 | 정답 ATTENDANCE/HUMAN -> COURSE/HANDLE conf=0.54 {} 확률 COURSE 63%, ATTENDANCE 28%

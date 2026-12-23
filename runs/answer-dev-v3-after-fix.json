@@ -1,0 +1,1638 @@
+[
+ {
+  "id": "Q001",
+  "gold": "ATTENDANCE",
+  "sec": 5.7,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "10시 8분에 입실 찍었는데 이거 지각인가요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ATTENDANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "10시 8분 입실이 지각에 해당하는지 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "attendance.md",
+   "tool_log": [
+    {
+     "tool": "judge_attendance",
+     "args": {
+      "check_in": "10:08",
+      "check_out": null,
+      "outing_minutes": 0
+     },
+     "output": {
+      "판정": "정상 출석",
+      "적용한_기준": [
+       "10:10까지의 입실은 정상 출석",
+       "17:50부터 정상 퇴실"
+      ],
+      "입실": "10:08",
+      "퇴실": "18:00(가정)",
+      "외출_분": 0,
+      "수업_참여_시간": "6시간 52분",
+      "출석_최소_시간": "3시간 30분"
+     }
+    }
+   ],
+   "result": {
+    "answer": "지각이 아니라 정상 출석입니다. 10시 10분까지 입실하면 정상 출석으로 인정됩니다.",
+    "verdict": "정상 출석",
+    "caution": "",
+    "sections": [
+     "A1"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q002",
+  "gold": "ATTENDANCE",
+  "sec": 5.8,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "10시 15분에 들어왔으면 어떻게 처리돼요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ATTENDANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "10시 15분 입실의 지각 처리 기준을 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "attendance.md",
+   "tool_log": [
+    {
+     "tool": "judge_attendance",
+     "args": {
+      "check_in": "10:15",
+      "check_out": null,
+      "outing_minutes": 0
+     },
+     "output": {
+      "판정": "지각",
+      "적용한_기준": [
+       "10:11 이후 입실은 지각",
+       "17:50부터 정상 퇴실"
+      ],
+      "입실": "10:15",
+      "퇴실": "18:00(가정)",
+      "외출_분": 0,
+      "수업_참여_시간": "6시간 45분",
+      "출석_최소_시간": "3시간 30분"
+     }
+    }
+   ],
+   "result": {
+    "answer": "10시 15분 입실은 10시 11분 이후이므로 지각으로 처리됩니다.",
+    "verdict": "지각",
+    "caution": "",
+    "sections": [
+     "A1"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q003",
+  "gold": "ATTENDANCE",
+  "sec": 5.0,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "오늘 3시에 나가면 결석이에요 조퇴예요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ATTENDANCE",
+   "confidence": 0.98,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "오늘 3시에 나갈 때 결석인지 조퇴인지 묻고 있어 출결 처리 기준에 해당합니다.",
+   "action": "HANDLE",
+   "source": "attendance.md",
+   "tool_log": [
+    {
+     "tool": "judge_attendance",
+     "args": {
+      "check_in": null,
+      "check_out": "15:00",
+      "outing_minutes": 0
+     },
+     "output": {
+      "판정": "조퇴",
+      "적용한_기준": [
+       "10:10까지의 입실은 정상 출석",
+       "14:30~17:49 퇴실은 조퇴"
+      ],
+      "입실": "10:00(가정)",
+      "퇴실": "15:00",
+      "외출_분": 0,
+      "수업_참여_시간": "4시간 0분",
+      "출석_최소_시간": "3시간 30분"
+     }
+    }
+   ],
+   "result": {
+    "answer": "오후 3시에 퇴실하시면 조퇴입니다. 14:30~17:49 퇴실은 조퇴 기준이며, 도구 판정상 참여 시간은 4시간으로 결석 기준인 3시간 30분 미만에 해당하지 않습니다.",
+    "verdict": "조퇴",
+    "caution": "",
+    "sections": [
+     "A1",
+     "A3"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q006",
+  "gold": "ATTENDANCE",
+  "sec": 3.9,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "잠깐 은행 다녀오느라 30분 정도 비울 것 같은데 뭐 해야 하나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ATTENDANCE",
+   "confidence": 0.98,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "은행에 다녀오느라 수업 중 30분 자리를 비울 때의 출결 처리 방법을 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "attendance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "30분은 20분 이상이므로 외출 처리하셔야 합니다. 나가기 전과 복귀 전에 운영진에게 알리고 QR코드를 요청해 앱에서 [외출]과 [복귀]를 각각 눌러 주세요. 외출 후 복귀 체크를 하지 않으면 결석 처리되며, 외출하더라도 훈련시간의 50%(3.5시간) 이상 참여해야 합니다.",
+    "verdict": "해당 없음",
+    "caution": "외출은 훈련 종료 10분 전까지만 가능하므로 17:40까지 복귀하셔야 합니다.",
+    "sections": [
+     "A2",
+     "A3"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q007",
+  "gold": "ATTENDANCE",
+  "sec": 3.6,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "지각 세 번 하면 어떻게 되나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ATTENDANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "지각 횟수에 따른 처리 기준을 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "attendance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "지각·조퇴·외출을 합쳐 3회 누적되면 결석 1회로 처리됩니다. 따라서 지각만 3회인 경우에도 결석 1회입니다.",
+    "verdict": "해당 없음",
+    "caution": "",
+    "sections": [
+     "A3"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q009",
+  "gold": "ATTENDANCE",
+  "sec": 4.0,
+  "grade": {
+   "pass": false,
+   "why": [
+    "빠짐: 사전 승인되지 않은 외부 장소에서는 안 된다 (승인되지 않은 카페에서의 QR 인증만 언급하며, 외부 장소 전반에 대한 제한은 명시하지 않았다.)"
+   ]
+  },
+  "state": {
+   "question": "카페에서 QR 찍고 수업 들어도 되나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ATTENDANCE",
+   "confidence": 0.95,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "카페에서 QR로 출석 체크하고 수업에 참여해도 되는지 묻는 출결·수업 참여 규칙 문의입니다.",
+   "action": "HANDLE",
+   "source": "attendance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "승인받지 않은 카페에서 QR을 찍으면 경고 사유입니다. 카페가 사전 승인된 훈련 장소인지 운영진에게 확인하신 뒤 이용해 주세요.",
+    "verdict": "해당 없음",
+    "caution": "",
+    "sections": [
+     "A6"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q010",
+  "gold": "ATTENDANCE",
+  "sec": 3.6,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "카메라 꺼놓고 들으면 안 돼요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ATTENDANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "수업 중 카메라를 꺼도 되는지 묻는 참여 규칙 문의입니다.",
+   "action": "HANDLE",
+   "source": "attendance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "아니요. 카메라는 항상 켜 두셔야 하고, 마이크는 필요할 때 켜셔야 합니다. 카메라를 끄면 경고 사유가 되며, 수업 참여가 확인되지 않으면 훈련기관이 임의로 외출·조퇴·결석 처리할 수 있습니다.",
+    "verdict": "해당 없음",
+    "caution": "구두 경고 후에도 개선되지 않으면 서면 경고, 제적 순으로 진행될 수 있습니다.",
+    "sections": [
+     "A6"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q011",
+  "gold": "ATTENDANCE",
+  "sec": 4.8,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "퇴실 찍는거 깜빡햇는데 어케되나여ㅠㅠ",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ATTENDANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "퇴실 체크를 깜빡했을 때의 출결 처리 기준을 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "attendance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "퇴실 체크를 하지 않으셨다면 규정상 결석 처리됩니다. 입실만 하고 퇴실 체크가 없는 경우 결석이며, 본인 부주의로 누락한 체크는 출석 인정이 어렵고 수정도 어렵습니다. 앱에서 출결 반영 여부를 확인하시고, 필요하면 운영진에게 문의해 주세요.",
+    "verdict": "결석",
+    "caution": "",
+    "sections": [
+     "A3",
+     "A4"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q014",
+  "gold": "ATTENDANCE",
+  "sec": 4.7,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "늦잠 자서 2시 40분에 들어가면 오늘 나온 걸로 쳐주나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ATTENDANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "늦잠으로 늦게 입실했을 때 출석으로 인정되는지 묻고 있어 출결 기준에 해당합니다.",
+   "action": "HANDLE",
+   "source": "attendance.md",
+   "tool_log": [
+    {
+     "tool": "judge_attendance",
+     "args": {
+      "check_in": "14:40",
+      "check_out": null,
+      "outing_minutes": 0
+     },
+     "output": {
+      "판정": "결석",
+      "적용한_기준": [
+       "14:30 이후 입실은 결석",
+       "수업 참여가 3시간 30분(50%) 미만이면 결석"
+      ],
+      "입실": "14:40",
+      "퇴실": "18:00(가정)",
+      "외출_분": 0,
+      "수업_참여_시간": "3시간 20분",
+      "출석_최소_시간": "3시간 30분"
+     }
+    }
+   ],
+   "result": {
+    "answer": "아니요. 14시 40분 입실은 14시 30분 이후 입실에 해당해 결석입니다. 도구 판정도 수업 참여 3시간 20분으로, 기준인 3시간 30분에 미달해 결석입니다.",
+    "verdict": "결석",
+    "caution": "",
+    "sections": [
+     "A3"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q016",
+  "gold": "LEAVE",
+  "sec": 4.2,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "면접 보러 가는데 서류 뭐 내야 돼요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "LEAVE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "면접으로 빠진 시간을 출석 인정받기 위해 제출할 증빙서류를 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "leave.md",
+   "tool_log": [],
+   "result": {
+    "answer": "면접 공가 증빙으로 면접 확인서와 채용공고 캡처 이미지를 제출하시면 됩니다. 인정 일수는 면접에 소요된 일수이며, 먼저 운영진에게 알리고 공가 신청서 폼을 제출해 주세요. 전산 신청은 발생일 다음 날까지, 증빙은 일주일 이내 제출해야 합니다.",
+    "recognized_days": "면접 소요일",
+    "documents": [
+     "면접 확인서",
+     "채용공고 캡처 이미지"
+    ],
+    "deadlines": "전산 신청: 발생일 다음 날까지. 증빙 제출: 발생일로부터 일주일 이내. 발생일을 알려주시면 날짜를 계산해 드릴 수 있습니다.",
+    "sections": [
+     "L1",
+     "L4"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q017",
+  "gold": "LEAVE",
+  "sec": 4.2,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "예비군 가는데 출석 인정되나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "LEAVE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "예비군 참석으로 빠지는 시간의 출석 인정 여부를 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "leave.md",
+   "tool_log": [],
+   "result": {
+    "answer": "네, 예비군 훈련에 참여한 소요일은 공가로 인정됩니다. 먼저 운영진에게 알리고 공가 신청서 폼을 제출해 주세요. 증빙서류 명칭이 공지와 매뉴얼에서 달라, 어떤 서류를 제출해야 하는지 운영진에게 확인하셔야 합니다.",
+    "recognized_days": "소요일",
+    "documents": [
+     "예비군 훈련 증명서(다른 공지에는 ‘참여확인증’, 매뉴얼에는 ‘필증’으로 표기되어 있어 제출 서류는 운영진 확인 필요)"
+    ],
+    "deadlines": "전산 신청은 발생일 다음 날까지, 증빙서류는 일주일 이내 제출입니다. 발생일을 알려주시면 구체적인 날짜를 계산할 수 있습니다.",
+    "sections": [
+     "L1",
+     "L6"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q019",
+  "gold": "LEAVE",
+  "sec": 4.9,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "할머니가 돌아가셨는데 며칠 쉴 수 있나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "LEAVE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "할머니의 장례로 빠지는 기간과 휴가 사용 가능 여부를 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "leave.md",
+   "tool_log": [],
+   "result": {
+    "answer": "할머니의 경우 사망일 기준으로 3일 인정되며, 일수를 셀 때 토요일과 공휴일은 제외합니다. 공가 사유를 운영진에게 먼저 알리고 신청서 폼을 제출해 주세요. 전산 신청은 발생일 다음 날까지, 증빙은 일주일 이내 제출해야 하므로 사망일을 알려 주시면 날짜별 마감일을 계산해 드리겠습니다.",
+    "recognized_days": "3일 (사망일 기준, 토요일·공휴일 제외)",
+    "documents": [
+     "사망진단서",
+     "가족관계증명서"
+    ],
+    "deadlines": "전산 신청: 발생일 다음 날까지. 증빙서류: 발생일로부터 일주일 이내. 사망일을 알 수 없어 날짜 계산은 하지 않았습니다.",
+    "sections": [
+     "L1",
+     "L9"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q022",
+  "gold": "LEAVE",
+  "sec": 7.0,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "어제 아파서 못 나왔는데 오늘 신청해도 되나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "LEAVE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "아파서 빠진 날의 출석 인정 신청 기한을 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "leave.md",
+   "tool_log": [
+    {
+     "tool": "leave_deadlines",
+     "args": {
+      "event_date": "2026-12-22"
+     },
+     "output": {
+      "발생일": "2026-12-22(화)",
+      "전산_신청_마감": "2026-12-23(수)",
+      "증빙_제출_마감": "2026-12-29(화)",
+      "오늘": "2026-12-23",
+      "지금_신청_가능": true
+     }
+    }
+   ],
+   "result": {
+    "answer": "네, 오늘(2026-12-23) 신청하실 수 있습니다. 발생일 다음 날까지 전산 신청해야 하므로 오늘이 마감일이며, 먼저 운영진에게 알린 뒤 공가 신청서를 제출해 주세요.",
+    "recognized_days": "질병 공가는 단위기간 내 2일, 최대 11일입니다. 개인별 잔여 인정 일수는 운영진 확인이 필요합니다.",
+    "documents": [
+     "질병코드가 기재된 진료확인서, 통원확인서, 처방전, 진단서 또는 입·퇴원확인서 중 1개",
+     "증빙서류에는 이름, 생년월일, 일자, 발급기관 직인이 있어야 합니다. 영수증은 인정되지 않습니다.",
+     "처방전은 공가 공지와 출결 방법 매뉴얼의 증빙 목록이 달라 운영진 확인이 필요합니다."
+    ],
+    "deadlines": "전산 신청: 2026-12-23(수)까지(발생일 다음 날까지). 증빙 제출: 2026-12-29(화)까지(발생일로부터 일주일 이내).",
+    "sections": [
+     "L1",
+     "L2"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q024",
+  "gold": "LEAVE",
+  "sec": 4.5,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "다음 달 휴가를 이번 달에 미리 당겨 쓸 수 있을까요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "LEAVE",
+   "confidence": 0.98,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "휴가를 미리 당겨 사용할 수 있는지 묻고 있어 휴가 규정에 해당합니다.",
+   "action": "HANDLE",
+   "source": "leave.md",
+   "tool_log": [],
+   "result": {
+    "answer": "아니요. 다음 달 휴가는 이번 달에 당겨 쓸 수 없습니다. 휴가신청서는 사용 전에 제출하셔야 하며, 휴가는 단위기간 내 1일(최대 6일) 인정됩니다.",
+    "recognized_days": "단위기간 내 1일, 최대 6일. 다음 달 휴가를 미리 당겨 쓸 수 없습니다.",
+    "documents": [
+     "휴가신청서"
+    ],
+    "deadlines": "휴가신청서는 사용 전에 제출해야 합니다. 별도의 날짜 기한은 규정에 없습니다.",
+    "sections": [
+     "L3"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q025",
+  "gold": "LEAVE",
+  "sec": 4.8,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "정부에서 하는 AI 해커톤 나가면 출석 처리돼요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "LEAVE",
+   "confidence": 0.98,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "해커톤 참여로 빠지는 시간을 출석으로 인정받을 수 있는지 묻고 있어 LEAVE입니다.",
+   "action": "HANDLE",
+   "source": "leave.md",
+   "tool_log": [],
+   "result": {
+    "answer": "정부가 주관·주최하고 훈련 과정과 관련된 해커톤이면 참가 소요일을 공가로 인정합니다. AI 해커톤이 현재 훈련 과정과 관련되는지는 규정만으로 단정할 수 없으니, 불분명하면 운영진에게 확인해 주세요.",
+    "recognized_days": "참가 소요일",
+    "documents": [
+     "참여확인서"
+    ],
+    "deadlines": "발생일 다음 날까지 전산 신청하고, 증빙서류는 일주일 이내 제출해야 합니다. 구체적인 마감일은 해커톤 발생일을 알아야 계산할 수 있습니다.",
+    "sections": [
+     "L10",
+     "L1"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q028",
+  "gold": "LEAVE",
+  "sec": 5.3,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "병원 때문에 조퇴하면 그것도 깎이나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "LEAVE",
+   "confidence": 0.97,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "병원 진료로 조퇴할 때 출석 인정이나 공가 처리가 되는지 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "leave.md",
+   "tool_log": [],
+   "result": {
+    "answer": "병원 때문에 조퇴한 경우도 공가로 인정됩니다. 다만 조퇴가 인정 일수에서 어떻게 산정되는지는 규정에 없어 운영진에게 확인하셔야 합니다.",
+    "recognized_days": "질병 공가는 단위기간 내 2일, 최대 11일입니다. 조퇴의 일수 산정 방식은 운영진 확인 필요",
+    "documents": [
+     "질병코드가 기재된 진료확인서, 통원확인서, 처방전, 진단서 또는 입·퇴원확인서 중 1개(영수증은 불가)"
+    ],
+    "deadlines": "공가 발생일 다음 날까지 전산 신청이 가능하고, 증빙서류는 발생일로부터 일주일 이내 제출해야 합니다. 발생일을 알려주시면 날짜 기준 마감일을 계산해 드릴 수 있습니다.",
+    "sections": [
+     "L1",
+     "L2"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q029",
+  "gold": "LEAVE",
+  "sec": 4.7,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "이사하는 날 빠져도 공가로 인정해 주나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "LEAVE",
+   "confidence": 0.85,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "이사로 빠지는 시간을 공가로 인정받을 수 있는지 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "leave.md",
+   "tool_log": [],
+   "result": {
+    "answer": "이사는 규정에 공가 사유로 명시되어 있지 않아 공가 인정 여부는 운영진에게 확인하셔야 합니다. 공가로 인정되는 경우에는 발생일 다음 날까지 전산 신청하고, 증빙서류는 일주일 이내에 제출해야 합니다.",
+    "recognized_days": "운영진 확인 필요",
+    "documents": [
+     "이사 사유에 필요한 증빙서류는 규정에 정해져 있지 않으므로 운영진에게 확인해 주세요."
+    ],
+    "deadlines": "공가로 인정되는 경우: 전산 신청은 발생일 다음 날까지, 증빙서류는 일주일 이내 제출. 발생일을 알 수 없어 달력 날짜는 계산하지 않았습니다.",
+    "sections": [
+     "L1",
+     "L11"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q030",
+  "gold": "LEAVE",
+  "sec": 4.2,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "배우자 출산이면 며칠이고 뭐 준비해요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "LEAVE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "배우자 출산으로 빠질 때 인정되는 기간과 준비 서류를 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "leave.md",
+   "tool_log": [],
+   "result": {
+    "answer": "배우자 출산은 출산일 기준 5일 인정됩니다. 먼저 운영진에게 알리고 공가 신청서 폼을 제출해 주세요. 전산 신청은 출산일 다음 날까지, 증빙은 일주일 이내 제출하셔야 합니다.",
+    "recognized_days": "5일",
+    "documents": [
+     "출산확인서",
+     "가족관계증명서"
+    ],
+    "deadlines": "전산 신청: 출산일 다음 날까지. 증빙서류 제출: 출산일로부터 일주일 이내. 발생일이 없어 구체적인 날짜는 계산할 수 없습니다.",
+    "sections": [
+     "L1",
+     "L8"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q031",
+  "gold": "ALLOWANCE",
+  "sec": 3.0,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "훈련장려금 하루에 얼마예요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ALLOWANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "훈련장려금의 하루 지급액을 묻고 있어 ALLOWANCE입니다.",
+   "action": "HANDLE",
+   "source": "allowance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "출석일 하루당 20,000원입니다. 다만 이 금액은 고용형태가 지급 대상이고, 해당 단위기간 출석률이 80% 이상일 때 적용됩니다.",
+    "calculation": "",
+    "documents": [],
+    "must_report": false,
+    "sections": [
+     "M1"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q033",
+  "gold": "ALLOWANCE",
+  "sec": 6.5,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "22일 다 나오면 44만원 받나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ALLOWANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "22일 모두 출석했을 때 받는 금액을 묻고 있어 훈련장려금 범주입니다.",
+   "action": "HANDLE",
+   "source": "allowance.md",
+   "tool_log": [
+    {
+     "tool": "calc_allowance",
+     "args": {
+      "attended_days": 22,
+      "training_days": null
+     },
+     "output": {
+      "훈련일수": 22,
+      "훈련일수_출처": "출석일수와 같다고 가정",
+      "출석일수": 22,
+      "출석률": "100%",
+      "80%_충족": true,
+      "지급_일수": 20,
+      "지급액": "400,000원",
+      "전제": "고용형태가 지급 대상일 때"
+     }
+    }
+   ],
+   "result": {
+    "answer": "아니요. 22일 모두 출석하셔도 지급 일수는 최대 20일이라 44만 원이 아니라 40만 원입니다. 이는 출석률 80% 이상이고 고용형태가 지급 대상일 때의 금액입니다.",
+    "calculation": "22일 출석을 단위기간 훈련일수 22일로 가정하면 출석률은 100%로 80% 기준을 충족합니다. 다만 지급 일수는 최대 20일이므로 20,000원 × 20일 = 400,000원입니다.",
+    "documents": [],
+    "must_report": false,
+    "sections": [
+     "M1"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q034",
+  "gold": "ALLOWANCE",
+  "sec": 4.7,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "장려금 신청하고 언제쯤 들어와요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ALLOWANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "훈련장려금 신청 후 지급 시기를 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "allowance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "신청 후 지급까지는 고용센터 처리에 따라 2~4주 정도 걸립니다. 정확한 입금일은 개인별로 달라 이 안내만으로는 확인할 수 없습니다.",
+    "calculation": "",
+    "documents": [],
+    "must_report": false,
+    "sections": [
+     "M2",
+     "M7"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q037",
+  "gold": "ALLOWANCE",
+  "sec": 5.2,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "회사 다니다가 퇴사했는데 어떤 서류 내면 되나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ALLOWANCE",
+   "confidence": 0.98,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "퇴사 후 제출해야 하는 서류를 묻는 것으로, 고용형태에 따른 서류 안내인 장려금·고용 관련 문의입니다.",
+   "action": "HANDLE",
+   "source": "allowance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "퇴사 전 주 15시간 이상 근무하셨다면, 실업자로 변경될 때 **고용보험 피보험자 자격상실 신고 확인서 또는 퇴직증명서 중 하나**를 제출하시면 됩니다. 고용형태가 변경되면 발생 즉시 훈련기관에 알려야 합니다. 퇴사 전 주 15시간 미만 근무하셨다면 필요한 서류는 규정에 명시되어 있지 않으니 운영진에게 확인해 주세요.",
+    "calculation": "",
+    "documents": [
+     "고용보험 피보험자 자격상실 신고 확인서 또는 퇴직증명서(택 1, 퇴사 전 주 15시간 이상 근무한 경우)"
+    ],
+    "must_report": true,
+    "sections": [
+     "M6"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q038",
+  "gold": "ALLOWANCE",
+  "sec": 2.7,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "국민취업지원제도 돈이랑 같이 받을 수 있나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ALLOWANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "국민취업지원제도 지원금과 훈련장려금을 함께 받을 수 있는지 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "allowance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "네. 국민취업지원제도 지원금은 KDT 훈련장려금과 중복 수급할 수 있습니다.",
+    "calculation": "",
+    "documents": [],
+    "must_report": false,
+    "sections": [
+     "M3"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q039",
+  "gold": "ALLOWANCE",
+  "sec": 5.0,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "서울시 청년수당 받고 있는데 장려금도 나오나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ALLOWANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "서울시 청년수당과 훈련장려금의 중복 수급 가능 여부를 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "allowance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "서울시 청년수당이 지자체의 구직활동 지원금에 해당하면 훈련장려금과 중복 수급할 수 없습니다. 서울시 청년수당이 이 기준에 해당하는지와 현재 상황에서 장려금 지급이 가능한지는 운영진에게 확인해 주세요. 장려금은 별도로 단위기간 출석률 80% 이상이고 고용형태가 지급 대상이어야 합니다.",
+    "calculation": "",
+    "documents": [],
+    "must_report": false,
+    "sections": [
+     "M1",
+     "M3"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q040",
+  "gold": "ALLOWANCE",
+  "sec": 4.0,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "휴학생인데 처음에 뭐 제출해야 해요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ALLOWANCE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "휴학생 신분에 따라 처음 제출할 서류를 묻고 있어 장려금·신분별 서류 범주인 ALLOWANCE입니다.",
+   "action": "HANDLE",
+   "source": "allowance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "처음 고용형태가 실업자(휴학생)이시면 휴학계를 제출하시면 됩니다.",
+    "calculation": "",
+    "documents": [
+     "휴학계"
+    ],
+    "must_report": false,
+    "sections": [
+     "M5"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q042",
+  "gold": "ALLOWANCE",
+  "sec": 4.9,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "취업햇는데 말 안하면 어케됨",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ALLOWANCE",
+   "confidence": 0.98,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "취업 사실을 알리지 않았을 때의 처리 결과를 묻고 있어 고용형태 관련 문의입니다.",
+   "action": "HANDLE",
+   "source": "allowance.md",
+   "tool_log": [],
+   "result": {
+    "answer": "고용형태가 바뀌면 발생 즉시 훈련기관에 알리셔야 합니다. 알리지 않고 근무하면 장려금 환수나 제적 등의 불이익이 있을 수 있고, 주 15시간 이상·월 60시간 이상 근무하거나 4대 보험 가입 등 규정상 해당 조건이 있으면 고용센터와 훈련기관에 알려야 하며 장려금을 받을 수 없습니다. 근무시간, 보험 가입 여부와 계약 형태를 확인해 운영진에게 알리시고, 해당되는 제출 서류도 확인해 주세요.",
+    "calculation": "",
+    "documents": [],
+    "must_report": true,
+    "sections": [
+     "M4",
+     "M6"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q045",
+  "gold": "ALLOWANCE",
+  "sec": 11.0,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "산재보험 되는 주 8시간 알바 시작하려는데요",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "ALLOWANCE",
+   "confidence": 0.87,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "주 8시간 아르바이트 시작에 따른 취업·고용형태 관련 문의로 보입니다.",
+   "action": "HANDLE",
+   "source": "allowance.md",
+   "tool_log": [
+    {
+     "tool": "calc_allowance",
+     "args": {
+      "attended_days": 0,
+      "training_days": null
+     },
+     "output": {
+      "훈련일수": 21,
+      "훈련일수_출처": "일정표의 3번째 단위기간 훈련일수",
+      "출석일수": 0,
+      "출석률": "0%",
+      "80%_충족": false,
+      "지급_일수": 0,
+      "지급액": "0원",
+      "전제": "고용형태가 지급 대상일 때"
+     }
+    }
+   ],
+   "result": {
+    "answer": "주 8시간이라도 산재보험에 가입하면 규정상 특수형태근로종사자에 해당해 훈련장려금 지급 대상이 아닙니다. 근무는 평일 10:00~18:00 교육시간 외에 하셔야 하며, 시작하면 고용센터와 훈련기관에 반드시 알리세요.",
+    "calculation": "",
+    "documents": [],
+    "must_report": true,
+    "sections": [
+     "M4"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q046",
+  "gold": "COURSE",
+  "sec": 3.2,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "졸업하려면 뭐가 필요해요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "COURSE",
+   "confidence": 0.78,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "졸업에 필요한 요건을 묻는 문의이므로 COURSE로 분류합니다.",
+   "action": "HANDLE",
+   "source": "course.md",
+   "tool_log": [],
+   "result": {
+    "answer": "수료 출석률 기준을 충족하고 학습 점수 50% 이상을 달성해야 졸업할 수 있습니다. 수료 기준은 전체 훈련기간 출석률 80% 이상이며, 학습 점수에는 퀘스트 점수·노드 누적 별점·해커톤 프로젝트 점수가 반영됩니다. 노드 학습은 기본으로 수행하셔야 합니다.",
+    "dates": [],
+    "steps": [],
+    "sections": [
+     "C2"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q047",
+  "gold": "COURSE",
+  "sec": 4.8,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "다음 메인퀘스트 언제예요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "COURSE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "다음 메인퀘스트 일정이 언제인지 묻고 있어 COURSE입니다.",
+   "action": "HANDLE",
+   "source": "course.md",
+   "tool_log": [
+    {
+     "tool": "search_schedule",
+     "args": {
+      "keyword": "Main Quest",
+      "start_date": "2026-12-23",
+      "end_date": null
+     },
+     "output": {
+      "오늘": "2026-12-23",
+      "범위": "2026-12-23 ~ 2027-04-13",
+      "건수": 3,
+      "일정": [
+       "2026-12-31 Main Quest 06 [메인퀘스트]",
+       "2027-01-19 Main Quest 07 [메인퀘스트]",
+       "2027-02-12 Main Quest 08 [메인퀘스트]"
+      ]
+     }
+    }
+   ],
+   "result": {
+    "answer": "다음 메인퀘스트는 2026년 12월 31일 Main Quest 06입니다.",
+    "dates": [
+     "2026-12-31 Main Quest 06 [메인퀘스트]"
+    ],
+    "steps": [],
+    "sections": []
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q048",
+  "gold": "COURSE",
+  "sec": 5.4,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "1월 5일에는 뭐 해요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "COURSE",
+   "confidence": 0.96,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "1월 5일의 교육 일정이 무엇인지 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "course.md",
+   "tool_log": [
+    {
+     "tool": "search_schedule",
+     "args": {
+      "keyword": null,
+      "start_date": "2027-01-05",
+      "end_date": "2027-01-05"
+     },
+     "output": {
+      "오늘": "2026-12-23",
+      "범위": "2027-01-05 ~ 2027-01-05",
+      "건수": 2,
+      "일정": [
+       "2027-01-05 대면 온보딩 [행사]",
+       "2027-01-05 에이전트 실전 프로젝트 [모듈]"
+      ],
+      "교육_일정이_없는_평일": []
+     }
+    }
+   ],
+   "result": {
+    "answer": "1월 5일에는 대면 온보딩과 에이전트 실전 프로젝트 일정이 있습니다.",
+    "dates": [
+     "2027-01-05 대면 온보딩",
+     "2027-01-05 에이전트 실전 프로젝트"
+    ],
+    "steps": [],
+    "sections": []
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q049",
+  "gold": "COURSE",
+  "sec": 5.8,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "크리스마스에도 수업 있나요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "COURSE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "크리스마스에 수업이 있는지 교육 일정을 묻고 있습니다.",
+   "action": "HANDLE",
+   "source": "course.md",
+   "tool_log": [
+    {
+     "tool": "search_schedule",
+     "args": {
+      "keyword": null,
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-25"
+     },
+     "output": {
+      "오늘": "2026-12-23",
+      "범위": "2026-12-25 ~ 2026-12-25",
+      "건수": 0,
+      "일정": [],
+      "교육_일정이_없는_평일": [
+       "2026-12-25(금)"
+      ]
+     }
+    }
+   ],
+   "result": {
+    "answer": "크리스마스인 2026-12-25(금)은 일정표에 등록된 교육 일정이 없습니다.",
+    "dates": [
+     "2026-12-25 교육 일정 없음"
+    ],
+    "steps": [],
+    "sections": []
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q051",
+  "gold": "COURSE",
+  "sec": 3.5,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "디스코드 들어갔는데 채널이 안 보여요",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "COURSE",
+   "confidence": 0.98,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "디스코드 채널이 보이지 않는 문제는 과정에서 사용하는 도구 설정·이용에 관한 문의입니다.",
+   "action": "HANDLE",
+   "source": "course.md",
+   "tool_log": [],
+   "result": {
+    "answer": "디스코드 로그인 후 공지사항에 있는 문제를 풀어야 권한이 부여되고 채널이 보입니다. 공지사항의 문제를 풀었는데도 채널이 보이지 않는다면 권한 상태를 운영진에게 확인해 주세요.",
+    "dates": [],
+    "steps": [
+     "디스코드에 로그인합니다.",
+     "공지사항에서 문제를 찾아 풉니다.",
+     "권한이 부여된 뒤 채널이 보이는지 확인합니다."
+    ],
+    "sections": [
+     "C5"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q054",
+  "gold": "COURSE",
+  "sec": 4.9,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "최종 발표 날짜 알려주세요",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "COURSE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "최종 발표 날짜는 과정의 교육 일정에 관한 질문입니다.",
+   "action": "HANDLE",
+   "source": "course.md",
+   "tool_log": [
+    {
+     "tool": "search_schedule",
+     "args": {
+      "keyword": "최종 발표",
+      "start_date": null,
+      "end_date": null
+     },
+     "output": {
+      "오늘": "2026-12-23",
+      "범위": "2026-10-21 ~ 2027-04-13",
+      "건수": 1,
+      "일정": [
+       "2027-04-13 에이전트 프로덕트 프로젝트: 최종 발표 [모듈]"
+      ]
+     }
+    }
+   ],
+   "result": {
+    "answer": "최종 발표는 2027년 4월 13일입니다.",
+    "dates": [
+     "2027-04-13 에이전트 프로덕트 프로젝트: 최종 발표 [모듈]"
+    ],
+    "steps": [],
+    "sections": []
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q055",
+  "gold": "COURSE",
+  "sec": 5.6,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "지금 몇 번째 단위기간이에요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "COURSE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "현재 몇 번째 단위기간인지 묻는 일정 관련 문의입니다.",
+   "action": "HANDLE",
+   "source": "course.md",
+   "tool_log": [
+    {
+     "tool": "search_schedule",
+     "args": {
+      "keyword": null,
+      "start_date": "2026-12-23",
+      "end_date": "2026-12-23"
+     },
+     "output": {
+      "오늘": "2026-12-23",
+      "범위": "2026-12-23 ~ 2026-12-23",
+      "건수": 2,
+      "일정": [
+       "2026-12-23 AI 에이전트 설계 [모듈]",
+       "2026-12-23 Sub Quest C 14 [서브퀘스트]"
+      ],
+      "교육_일정이_없는_평일": []
+     }
+    }
+   ],
+   "result": {
+    "answer": "현재 3번째 단위기간입니다. 단위기간은 2026-12-21부터 2027-01-20까지입니다.",
+    "dates": [
+     "2026-12-21 3번째 단위기간 시작",
+     "2027-01-20 3번째 단위기간 종료"
+    ],
+    "steps": [],
+    "sections": [
+     "C1"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q056",
+  "gold": "COURSE",
+  "sec": 4.1,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "클로드 설치하다 에러나는데 어케해여",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "COURSE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "클로드 설치 오류 해결 방법을 묻고 있어 과정 도구 설정에 해당합니다.",
+   "action": "HANDLE",
+   "source": "course.md",
+   "tool_log": [],
+   "result": {
+    "answer": "에러가 나면 에러 메시지 전체를 복사해 Claude에게 붙여 넣어 확인해 주세요. Claude Code는 Claude Desktop에 내장되어 있어 별도로 설치하지 않으셔도 됩니다.",
+    "dates": [],
+    "steps": [
+     "claude.ai에서 gmail.com 계정으로 가입하세요.",
+     "claude.ai/download에서 운영체제에 맞는 Claude Desktop 앱을 내려받아 설치하세요.",
+     "설치한 앱에 가입할 때 사용한 계정으로 로그인하세요.",
+     "에러가 나면 에러 메시지 전체를 복사해 Claude에게 붙여 넣으세요.",
+     "CLI를 별도로 사용하려는 경우에만 Node.js 18 이상에서 `npm install -g @anthropic-ai/claude-code`를 실행하세요."
+    ],
+    "sections": [
+     "C4"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ },
+ {
+  "id": "Q059",
+  "gold": "COURSE",
+  "sec": 3.2,
+  "grade": {
+   "pass": true,
+   "why": []
+  },
+  "state": {
+   "question": "출결 앱은 뭘 깔아야 돼요?",
+   "today": "2026-12-23",
+   "router": "llm",
+   "route": "COURSE",
+   "confidence": 0.99,
+   "probs": {},
+   "flags": {
+    "personal": 0.0,
+    "sensitive": 0.0,
+    "unclear": 0.0,
+    "multi": 0.0
+   },
+   "reason": "출결 앱의 설치 방법을 묻고 있어 COURSE에 해당합니다.",
+   "action": "HANDLE",
+   "source": "course.md",
+   "tool_log": [],
+   "result": {
+    "answer": "고용24 직업훈련 출결관리 앱을 설치하신 뒤 자동로그인을 설정하시면 됩니다.",
+    "dates": [],
+    "steps": [
+     "고용24 직업훈련 출결관리 앱을 내려받습니다.",
+     "앱에서 자동로그인을 설정합니다."
+    ],
+    "sections": [
+     "C5"
+    ]
+   },
+   "unsupported": [],
+   "tries": 1
+  }
+ }
+]

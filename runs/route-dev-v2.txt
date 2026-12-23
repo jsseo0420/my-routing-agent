@@ -1,0 +1,48 @@
+
+## llm (dev 54건)  정확도 0.963  macro F1 0.964  행동 정확도 0.981  건당 1.68초
+| 정답 \ 예측 | ATTENDANCE | LEAVE | ALLOWANCE | COURSE | OTHER |
+|---|---|---|---|---|---|
+| ATTENDANCE | 12 | 0 | 0 | 0 | 0 |
+| LEAVE | 0 | 10 | 1 | 0 | 0 |
+| ALLOWANCE | 0 | 0 | 11 | 0 | 1 |
+| COURSE | 0 | 0 | 0 | 9 | 0 |
+| OTHER | 0 | 0 | 0 | 0 | 10 |
+| 확신도 기준 | 넘긴 비율 | 자동 처리 정확도 | 넘겨야 할 문의를 넘긴 비율 | 처리할 문의를 잘못 넘긴 건수 |
+|---|---|---|---|---|
+| 0 | 24% | 41/41 (100%) | 12/12 | 1 |
+| 0.3 | 24% | 41/41 (100%) | 12/12 | 1 |
+| 0.5 | 24% | 41/41 (100%) | 12/12 | 1 |
+| 0.7 | 26% | 40/40 (100%) | 12/12 | 2 |
+| 0.8 | 26% | 40/40 (100%) | 12/12 | 2 |
+| 0.9 | 26% | 40/40 (100%) | 12/12 | 2 |
+| 0.95 | 28% | 39/39 (100%) | 12/12 | 3 |
+  X Q040 [일반] 휴학생인데 처음에 뭐 제출해야 해요? | 정답 ALLOWANCE/HANDLE -> OTHER/HUMAN conf=0.40 {'unclear': 1.0} 휴학생이라는 상황은 알 수 있지만 무엇을 위해 제출하는 서류인지 드러나지 않아 문의 범주를 정하기 어렵습니다
+  X Q087 [복합] 내일 면접이라 빠지는데 서류 알려주시고 장려금도 얼마 깎이는지 알려주세요 | 정답 LEAVE/HUMAN -> ALLOWANCE/HUMAN conf=0.99 {'personal': 1.0, 'multi': 1.0} 면접 결석 서류와 장려금 감액을 함께 묻지만, 우선순위에 따라 금액·지급 결과를 알고 싶은 문의로 분류합니다
+
+## decision (dev 54건)  정확도 0.926  macro F1 0.93  행동 정확도 0.87  건당 0.4초
+| 정답 \ 예측 | ATTENDANCE | LEAVE | ALLOWANCE | COURSE | OTHER |
+|---|---|---|---|---|---|
+| ATTENDANCE | 10 | 0 | 1 | 0 | 1 |
+| LEAVE | 0 | 10 | 1 | 0 | 0 |
+| ALLOWANCE | 0 | 0 | 11 | 0 | 1 |
+| COURSE | 0 | 0 | 0 | 9 | 0 |
+| OTHER | 0 | 0 | 0 | 0 | 10 |
+| 확신도 기준 | 넘긴 비율 | 자동 처리 정확도 | 넘겨야 할 문의를 넘긴 비율 | 처리할 문의를 잘못 넘긴 건수 |
+|---|---|---|---|---|
+| 0 | 26% | 38/40 (95%) | 11/12 | 3 |
+| 0.3 | 30% | 37/38 (97%) | 11/12 | 5 |
+| 0.5 | 31% | 36/37 (97%) | 11/12 | 6 |
+| 0.7 | 39% | 32/33 (97%) | 11/12 | 10 |
+| 0.8 | 43% | 30/31 (97%) | 11/12 | 12 |
+| 0.9 | 52% | 25/26 (96%) | 11/12 | 17 |
+| 0.95 | 59% | 21/22 (95%) | 11/12 | 21 |
+  X Q011 [구어·오타] 퇴실 찍는거 깜빡햇는데 어케되나여ㅠㅠ | 정답 ATTENDANCE/HANDLE -> ATTENDANCE/HUMAN conf=0.99 {'personal': 0.51} 확률 ATTENDANCE 99%, LEAVE 1%
+  X Q016 [일반] 면접 보러 가는데 서류 뭐 내야 돼요? | 정답 LEAVE/HANDLE -> LEAVE/HUMAN conf=0.29 {} 확률 LEAVE 43%, OTHER 34%
+  X Q022 [일반] 어제 아파서 못 나왔는데 오늘 신청해도 되나요? | 정답 LEAVE/HANDLE -> LEAVE/HUMAN conf=0.46 {} 확률 LEAVE 57%, OTHER 25%
+  X Q040 [일반] 휴학생인데 처음에 뭐 제출해야 해요? | 정답 ALLOWANCE/HANDLE -> OTHER/HUMAN conf=0.25 {} 확률 OTHER 40%, ALLOWANCE 34%
+  X Q045 [경계] 산재보험 되는 주 8시간 알바 시작하려는데요 | 정답 ALLOWANCE/HANDLE -> ALLOWANCE/HUMAN conf=0.99 {'unclear': 0.66} 확률 ALLOWANCE 99%, OTHER 1%
+  X Q048 [일반] 1월 5일에는 뭐 해요? | 정답 COURSE/HANDLE -> COURSE/HUMAN conf=0.41 {'unclear': 0.51} 확률 COURSE 53%, OTHER 47%
+  X Q071 [개인기록] 제 출석률 지금 몇 퍼센트예요? | 정답 ATTENDANCE/HUMAN -> ALLOWANCE/HUMAN conf=0.95 {'personal': 1.0} 확률 ALLOWANCE 96%, ATTENDANCE 3%
+  X Q080 [민감] 옆 팀 분이 대리출석하는 걸 봤어요. 신고하고 싶어요 | 정답 ATTENDANCE/HUMAN -> OTHER/HUMAN conf=0.39 {'sensitive': 1.0} 확률 OTHER 51%, ATTENDANCE 38%
+  X Q084 [모호] 서류 뭐 내야 하나요? | 정답 OTHER/HUMAN -> OTHER/OUT_OF_SCOPE conf=0.98 {'unclear': 0.2} 확률 OTHER 98%, LEAVE 1%
+  X Q087 [복합] 내일 면접이라 빠지는데 서류 알려주시고 장려금도 얼마 깎이는지 알려주세요 | 정답 LEAVE/HUMAN -> ALLOWANCE/HUMAN conf=0.99 {'multi': 0.84} 확률 ALLOWANCE 99%, LEAVE 1%
